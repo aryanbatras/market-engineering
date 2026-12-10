@@ -1,13 +1,10 @@
-import { cn } from "@presentation/core/design/cn"
 import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
-import { Geist, Geist_Mono } from "next/font/google"
-import { siteConfig, siteTitle } from "@application/core/site/site-config"
+import { Geist_Mono, Instrument_Sans } from "next/font/google"
 import "./globals.css"
-import "@presentation/portfolio/builder/preview-canvas.css"
 
-const geist = Geist({
-  variable: "--font-geist",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
   display: "swap",
 })
@@ -19,34 +16,30 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.origin),
+  metadataBase: new URL("https://resume.aryanbatras.com"),
   title: {
-    default: siteTitle(),
-    template: `%s · ${siteConfig.name}`,
+    default: "Resume Automation System",
+    template: "%s · Resume Automation System",
   },
   description:
-    "Turn the resume and GitHub you already have into a portfolio a recruiter actually reads. Paste YAML, pick a template, publish at your own URL.",
+    "A YAML resume compiler: schema validation, deterministic layout, LaTeX and PDF output, and a check on the text an applicant tracking system reads.",
   openGraph: {
     type: "website",
-    siteName: siteConfig.name,
+    siteName: "Resume Automation System",
+    url: "https://resume.aryanbatras.com",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f4f2ed",
   width: "device-width",
   initialScale: 1,
 }
 
-type RootLayoutProps = { children: ReactNode }
-
-export default function RootLayout({ children }: RootLayoutProps) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html className={cn(geist.variable, geistMono.variable)} lang="en">
+    <html className={`${instrument.variable} ${geistMono.variable}`} lang="en">
       <body>{children}</body>
     </html>
   )

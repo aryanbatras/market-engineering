@@ -1,128 +1,242 @@
+import type { Metadata } from "next"
 import Link from "next/link"
-import { Section, Shell } from "@presentation/core/design/layout"
-import { Button } from "@presentation/core/design/button"
-import { Reveal } from "@presentation/core/motion/reveal"
-import { ScrollProgress } from "@presentation/core/motion/scroll-reveal"
-import { heroStyles } from "@presentation/portfolio/marketing/editor.styles"
-import { IntroSection } from "@presentation/portfolio/marketing/home-sections"
-import { FaqSection } from "@presentation/portfolio/marketing/faq-section"
-import { ClosingCta, PricingTable } from "@presentation/portfolio/marketing/plans"
-import { CompileEditor } from "@presentation/portfolio/marketing/compile-editor"
-import { ScrollRail } from "@presentation/portfolio/marketing/scroll-rail"
-import { AtmosphereBand, GallerySection } from "@presentation/portfolio/marketing/gallery"
-import { RecruiterSurfaces } from "@presentation/portfolio/marketing/surfaces"
-import { TemplateGallery } from "@presentation/portfolio/builder/template-gallery"
-import { ResumeBandSection } from "@presentation/resume/marketing/resume-band"
-import { ResumeTemplateShelf } from "@presentation/resume/marketing/resume-shelf"
-import { SiteFooter, SiteHeader } from "@presentation/portfolio/marketing/site-chrome"
-import { heroYaml } from "@application/portfolio/document-yaml"
-import { pricingStyles } from "@presentation/portfolio/marketing/home-sections.styles"
-import { previewPortfolio } from "@application/portfolio/preview-portfolio"
+import { resumePage as s } from "@presentation/resume/engineering/page.styles"
 
-const HomePage = () => (
-  <>
-    <ScrollProgress />
-    <SiteHeader />
+export const metadata: Metadata = {
+  title: "Resume Automation System",
+  description:
+    "A YAML resume compiler: schema validation, deterministic layout, LaTeX and PDF output, and a check on the text an applicant tracking system reads.",
+  openGraph: {
+    type: "website",
+    title: "Resume Automation System",
+    description:
+      "One YAML document, validated and typeset, with an ATS check on the compiled PDF.",
+  },
+}
 
-    <main className={heroStyles.page}>
-      <div className={heroStyles.pageBody}>
-        <div className={heroStyles.root}>
-          <div className={heroStyles.copy}>
-            <Reveal as="h1" className={heroStyles.title} delay={40}>
-              Your work, made visible
-            </Reveal>
-            <Reveal as="p" className={heroStyles.lead} delay={120}>
-              Your resume in, a portfolio site out. Ten minutes, one link, and no design decisions in
-              between.
-            </Reveal>
-            <Reveal className={heroStyles.actionRow} delay={200}>
-              <Link href="/start">
-                <Button intent="primary">Start building</Button>
-              </Link>
-              <Link className={heroStyles.secondaryLink} href="/templates">
-                See the templates
-              </Link>
-            </Reveal>
-          </div>
-          <Reveal delay={100}>
-            <CompileEditor initialText={heroYaml} />
-          </Reveal>
+const sample = `name: Aryan Batra
+headline: Full-stack engineer
+contact:
+  - aryan@aryanbatras.com
+  - Jammu, India
+  - github: https://github.com/aryanbatras
+summary: Builds software that removes a repeated job.
+sections:
+  - id: experience
+    title: Experience
+    kind: experience
+    entries:
+      - title: Software engineer
+        organisation: Example
+        dates: 2026 – Present
+        meta: Remote
+        bullets:
+          - Cut reconciliation time from 95 minutes to 6.`
+
+const steps = [
+  {
+    title: "One YAML document",
+    body: "A name, an optional headline, up to ten contact lines, a summary, and up to ten sections. Sections are typed: experience, education, projects, skills, or highlights. Each entry carries a title, organisation, dates, an optional meta line, a summary, and up to twelve bullets.",
+  },
+  {
+    title: "Validation before typesetting",
+    body: "A Zod schema rejects the wrong shape before any layout work starts. String limits and bullet limits keep the source inside a readable page. A YAML parse error is reported as a parse error, not as a blank PDF.",
+  },
+  {
+    title: "A layout, not a template screenshot",
+    body: "The document is normalised into name, contact, heading, entry, and skill blocks. A layout spec decides column count, section order, heading style, entry split, bullet style, and the side rail. The same spec drives every output.",
+  },
+  {
+    title: "LaTeX and PDF from one layout",
+    body: "The LaTeX composer and the direct PDF composer both consume the built layout. They cannot disagree about content because neither reads the YAML again. The compiler is deterministic: the same document and spec produce the same bytes.",
+  },
+  {
+    title: "The ATS check reads the artefact",
+    body: "Text is extracted from the compiled PDF and inspected. The checks look for a name in the first lines, an email a parser can isolate, dates on the role line, ligature glyphs that break keyword search, headings that survive as words, and column orders that scramble the reading sequence.",
+  },
+]
+
+const checks = [
+  {
+    title: "Name first",
+    body: "The name must appear in the first three lines of extracted text, above everything else.",
+  },
+  {
+    title: "Clean email",
+    body: "The email must be findable as a token, not glued to a label or punctuation.",
+  },
+  {
+    title: "Dates attached",
+    body: "A role and its dates must extract on the same line, so a parser does not orphan the date.",
+  },
+  {
+    title: "No ligature glyphs",
+    body: "Words like office and profile must extract as letters. A single fi glyph fails a keyword search.",
+  },
+  {
+    title: "Plain headings",
+    body: "Section headings must appear as readable text, not graphics or styled lettering.",
+  },
+  {
+    title: "Reading order",
+    body: "Two-column layouts can extract one column before the other. The check reports when that reorders sections.",
+  },
+]
+
+const ResumePage = () => (
+  <div className={s.body}>
+    <header className={s.header}>
+      <div className={s.headerInner}>
+        <Link className={s.wordmark} href="/">
+          Resume Automation System
+        </Link>
+        <div className={s.headerMeta}>
+          <a className={s.headerLink} href="https://aryanbatras.com" target="_blank" rel="noopener noreferrer">
+            aryanbatras.com <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            className={s.headerLink}
+            href="https://github.com/aryanbatras/market-engineering"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source <span aria-hidden="true">↗</span>
+          </a>
         </div>
-
-        <Section spacing="flush">
-          <ScrollRail />
-        </Section>
-
-        <AtmosphereBand />
-
-        <Section>
-          <Shell>
-            <Reveal>
-              <IntroSection />
-            </Reveal>
-          </Shell>
-        </Section>
-
-        <Section>
-          <Shell>
-            <Reveal>
-              <GallerySection />
-            </Reveal>
-          </Shell>
-        </Section>
-
-        <Section>
-          <Shell>
-            <Reveal>
-              <RecruiterSurfaces
-                headline={previewPortfolio.identity.headline ?? ""}
-                name={previewPortfolio.identity.name}
-              />
-            </Reveal>
-          </Shell>
-        </Section>
-
-        <Section>
-          <Shell>
-            <Reveal>
-              <TemplateGallery heading="Portfolio templates" limit={3} />
-            </Reveal>
-          </Shell>
-        </Section>
-
-        <ResumeBandSection />
-
-        <Section spacing="flush">
-          <Reveal>
-            <ResumeTemplateShelf />
-          </Reveal>
-        </Section>
-
-        <Section>
-          <Shell>
-            <Reveal>
-              <h2 className={pricingStyles.title}>Three tiers, one of them a dollar</h2>
-              <div data-reveal>
-                <PricingTable />
-              </div>
-            </Reveal>
-          </Shell>
-        </Section>
-
-        <Section>
-          <FaqSection />
-        </Section>
-
-        <Section spacing="flush">
-          <Reveal>
-            <ClosingCta />
-          </Reveal>
-        </Section>
       </div>
+    </header>
+
+    <main className={s.main}>
+      <header className={s.intro}>
+        <p className={s.status}>In progress</p>
+        <h1 className={s.title}>A resume compiler, not a resume builder.</h1>
+        <p className={s.lead}>
+          You write one YAML document. The system validates it, typesets it to
+          LaTeX and PDF, and reports what an applicant tracking system will
+          actually read. There is no form, no template gallery, and no model in
+          the render path.
+        </p>
+        <div className={s.actions}>
+          <a
+            className={s.primary}
+            href="https://aryanbatras.com/tools/resume-automation"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            The system on aryanbatras.com <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            className={s.secondary}
+            href="https://github.com/aryanbatras/market-engineering"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read the source <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </header>
+
+      <section className={s.section} aria-labelledby="document">
+        <h2 className={s.sectionTitle} id="document">
+          The document
+        </h2>
+        <div className={s.sectionBody}>
+          <p>
+            A resume is a file, not a form. It can be versioned, reviewed,
+            diffed, generated by a model, or moved to another machine. The schema
+            is the contract: if the shape is wrong, nothing is typeset.
+          </p>
+          <pre className={s.code} style={{ overflowX: "auto" }}>
+            <code>{sample}</code>
+          </pre>
+        </div>
+      </section>
+
+      <section className={s.section} aria-labelledby="pipeline">
+        <h2 className={s.sectionTitle} id="pipeline">
+          The pipeline
+        </h2>
+        <ol className={s.steps}>
+          {steps.map((step, index) => (
+            <li className={s.step} key={step.title}>
+              <span className={s.stepNumber}>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <p className={s.stepTitle}>{step.title}</p>
+                <p className={s.stepBody}>{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={s.section} aria-labelledby="checks">
+        <h2 className={s.sectionTitle} id="checks">
+          What the ATS check reads
+        </h2>
+        <div className={s.checks}>
+          {checks.map((check) => (
+            <div className={s.check} key={check.title}>
+              <p className={s.checkTitle}>{check.title}</p>
+              <p className={s.checkBody}>{check.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={s.section} aria-labelledby="different">
+        <h2 className={s.sectionTitle} id="different">
+          How it differs
+        </h2>
+        <ul className={s.list}>
+          <li>
+            <strong>The source is a file you own.</strong> A hosted builder keeps
+            your resume in its database. This keeps it in your repository.
+          </li>
+          <li>
+            <strong>The check reads the PDF.</strong> ATS advice usually describes
+            a document. This extracts the text from the compiled file and reports
+            what a parser would see.
+          </li>
+          <li>
+            <strong>One layout, two outputs.</strong> LaTeX source and PDF come
+            from the same built layout, so the editable source and the delivered
+            file cannot disagree.
+          </li>
+          <li>
+            <strong>No AI in the render path.</strong> A model can help write the
+            YAML. It does not decide the layout or the output.
+          </li>
+        </ul>
+      </section>
+
+      <section className={s.section} aria-labelledby="status">
+        <h2 className={s.sectionTitle} id="status">
+          Status
+        </h2>
+        <div className={s.sectionBody}>
+          <p>
+            The schema, layout builder, LaTeX output, PDF compiler, and ATS text
+            check run. The hosted product around them does not. There are no
+            accounts, no publishing, and no plans.
+          </p>
+          <p>
+            Next is making the compiler reliable across real resumes, then
+            exposing a small editor and one published page. Until then this is a
+            record of the engineering, not a sign-up form.
+          </p>
+        </div>
+      </section>
     </main>
 
-    <SiteFooter />
-  </>
+    <footer className={s.footer}>
+      <div className={s.footerInner}>
+        <span>© {new Date().getFullYear()} Aryan Batra</span>
+        <a className={s.headerLink} href="https://aryanbatras.com" target="_blank" rel="noopener noreferrer">
+          aryanbatras.com <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </footer>
+  </div>
 )
 
-export default HomePage
+export default ResumePage
