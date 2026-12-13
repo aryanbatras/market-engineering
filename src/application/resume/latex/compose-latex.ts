@@ -3,16 +3,13 @@ import { atsPreamble } from "./ats-preamble"
 import { emitLayout } from "./emit-block"
 import { resumeMacros } from "./resume-macros"
 
-const pageGeometry = (skin: ResumeSkin): string => {
-  const margin = skin.metrics.pageMargin
-  const body = skin.metrics.bodySize
-  const lead = (body * 1.24).toFixed(2)
-  return [
-    `\\usepackage[a4paper,margin=${margin}cm]{geometry}`,
+const pageGeometry = (skin: ResumeSkin): string =>
+  [
+    `\\usepackage[a4paper,margin=${skin.metrics.pageMargin}cm]{geometry}`,
     "\\setlength{\\emergencystretch}{3em}",
-    `\\fontsize{${body}}{${lead}}\\selectfont`,
   ].join("\n")
-}
+
+const leading = (skin: ResumeSkin): string => (skin.metrics.bodySize * 1.24).toFixed(2)
 
 const usesAccent = (spec: ResumeLayoutSpec): boolean =>
   spec.headingStyle === "bar" || spec.nameStyle === "boxed" || spec.railTint
@@ -49,7 +46,7 @@ export const composeLatex = (
     resumeMacros,
     "",
     "\\begin{document}",
-    "\\rdocsetup",
+    `\\rdocsetup{${skin.metrics.bodySize}}{${leading(skin)}}`,
     emitLayout(header, spec, skin.metrics),
     spec.headerRule ? `\\rheadrule{${(skin.metrics.sectionGap / 2).toFixed(2)}}` : "",
     emitLayout(body, spec, skin.metrics),

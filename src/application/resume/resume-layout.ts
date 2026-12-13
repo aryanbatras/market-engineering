@@ -4,7 +4,7 @@ export type ResumeHeadingStyle = "plain" | "rule" | "bar" | "caret"
 
 export type ResumeNameStyle = "left" | "centred" | "boxed"
 
-export type ResumeEntryStyle = "split" | "inline"
+export type ResumeEntryStyle = "split" | "inline" | "stacked"
 
 export type ResumeBulletStyle = "none" | "dash" | "dot"
 
@@ -76,6 +76,7 @@ export type ResumeLayoutSpec = {
   order: ResumeSectionKind[]
   rail: ResumeSectionKind[]
   summaryBlock: boolean
+  summaryTitle: string
   headlineFirst: boolean
   experienceTitle: string
   educationTitle: string

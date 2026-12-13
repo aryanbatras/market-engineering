@@ -63,6 +63,10 @@
         "availability": {
           "type": "string",
           "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1200
         }
       },
       "required": [
@@ -280,6 +284,15 @@
               "maxLength": 60
             }
           },
+          "highlights": {
+            "default": [],
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
           "image": {
             "anyOf": [
               {
@@ -308,6 +321,7 @@
         "required": [
           "name",
           "tech",
+          "highlights",
           "featured"
         ],
         "additionalProperties": false
@@ -315,7 +329,7 @@
     },
     "skills": {
       "default": [],
-      "maxItems": 60,
+      "maxItems": 120,
       "type": "array",
       "items": {
         "type": "object",
@@ -341,8 +355,40 @@
       "maxItems": 12,
       "type": "array",
       "items": {
-        "type": "string",
-        "maxLength": 240
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 240
+          },
+          {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "dates": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "bullets": {
+                "default": [],
+                "maxItems": 12,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 300
+                }
+              }
+            },
+            "required": [
+              "title",
+              "bullets"
+            ],
+            "additionalProperties": false
+          }
+        ]
       }
     },
     "github": {

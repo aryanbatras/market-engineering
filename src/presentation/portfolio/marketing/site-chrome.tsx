@@ -9,7 +9,9 @@ const links = [
   { href: "/features", label: "Features" },
   { href: "/templates", label: "Portfolio templates" },
   { href: "/resume/templates", label: "Resume templates" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/learn", label: "Learn" },
+  { href: "/examples", label: "Examples" },
+  { href: "/about", label: "About" },
 ]
 
 const legal = [

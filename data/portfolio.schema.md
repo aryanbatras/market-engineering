@@ -30,6 +30,7 @@ resume, or fill in the form and we generate it for you.
 - **email** · any · optional
 - **phone** · string · optional
 - **availability** · string · optional
+- **summary** · string · optional
 
 ## education
 
@@ -64,6 +65,7 @@ resume, or fill in the form and we generate it for you.
 - **url** · any · optional
 - **repo** · any · optional
 - **tech** · array · required
+- **highlights** · array · required
 - **image** · any · optional
 - **role** · string · optional
 - **timeline** · string · optional

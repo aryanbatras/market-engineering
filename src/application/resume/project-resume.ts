@@ -7,13 +7,12 @@ const internshipSectionId = "internships"
 const contactLine = (portfolio: Portfolio): string[] => {
   const identity = portfolio.identity
   const items: string[] = []
-  if (identity.email) items.push(identity.email)
   if (identity.phone) items.push(identity.phone)
-  if (identity.location) items.push(identity.location)
+  if (identity.email) items.push(identity.email)
   for (const link of portfolio.links) {
-    const label = link.label ?? link.platform
-    items.push(`${label}: ${link.url}`)
+    items.push(link.label ?? `${link.platform}: ${link.url}`)
   }
+  if (identity.location) items.push(identity.location)
   if (identity.availability) items.push(identity.availability)
   return items
 }
@@ -57,14 +56,17 @@ const educationEntries = (portfolio: Portfolio): ResumeEntry[] =>
   })
 
 const projectEntries = (portfolio: Portfolio): ResumeEntry[] =>
-  portfolio.projects.map((project) => ({
-    title: project.name,
-    organisation: "",
-    dates: project.timeline ?? "",
-    meta: project.role ?? "",
-    summary: project.description ?? "",
-    bullets: project.tech,
-  }))
+  portfolio.projects.map((project) => {
+    const stack = project.tech.join(", ")
+    return {
+      title: stack.length > 0 ? `${project.name} | ${stack}` : project.name,
+      organisation: "",
+      dates: project.timeline ?? "",
+      meta: project.role ?? "",
+      summary: project.description ?? "",
+      bullets: project.highlights,
+    }
+  })
 
 const groupSkills = (portfolio: Portfolio): { label: string; items: string[] }[] => {
   const groups = new Map<string, string[]>()
@@ -78,14 +80,25 @@ const groupSkills = (portfolio: Portfolio): { label: string; items: string[] }[]
 }
 
 const highlightEntries = (portfolio: Portfolio): ResumeEntry[] =>
-  portfolio.highlights.map((line) => ({
-    title: line,
-    organisation: "",
-    dates: "",
-    meta: "",
-    summary: "",
-    bullets: [],
-  }))
+  portfolio.highlights.map((line) =>
+    typeof line === "string"
+      ? {
+          title: line,
+          organisation: "",
+          dates: "",
+          meta: "",
+          summary: "",
+          bullets: [],
+        }
+      : {
+          title: line.title,
+          organisation: "",
+          dates: line.dates ?? "",
+          meta: "",
+          summary: "",
+          bullets: line.bullets,
+        },
+  )
 
 const section = (
   id: string,
@@ -102,13 +115,16 @@ const sections = (portfolio: Portfolio): ResumeSection[] =>
     section("projects", "Projects", "projects", projectEntries(portfolio)),
     section("skills", "Skills", "skills", []),
     section("highlights", "Achievements", "highlights", highlightEntries(portfolio)),
-  ].filter((entry) => entry.entries.length > 0 || entry.kind === "skills")
+  ].filter(
+    (entry) =>
+      entry.entries.length > 0 || (entry.kind === "skills" && portfolio.skills.length > 0),
+  )
 
 export const projectResume = (portfolio: Portfolio): ResumeDocument => ({
   name: portfolio.identity.name,
   headline: portfolio.identity.headline ?? "",
   contact: contactLine(portfolio),
-  summary: portfolio.identity.availability ?? "",
+  summary: portfolio.identity.summary ?? portfolio.identity.availability ?? "",
   sections: sections(portfolio),
 })
 

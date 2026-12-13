@@ -10,12 +10,12 @@ export const resumeMacros = String.raw`
 \newcommand{\rcaps}[1]{\MakeUppercase{#1}}
 \newcommand{\rnocaps}[1]{#1}
 
-\newcommand{\rsectionplain}[2]{\vspace{#1ex}{\bfseries #2}\par\nobreak\vspace{0.8ex}}
+\newcommand{\rsectionplain}[2]{\vspace{#1ex}{\bfseries #2}\par\vspace{0.8ex}}
 
 \newcommand{\rsectionrule}[2]{%
   \vspace{#1ex}%
-  {\bfseries #2}\par\nobreak\vspace{0.6ex}%
-  \hrule height 0.4pt\relax\nobreak\vspace{1.4ex}%
+  {\bfseries #2}\par\vspace{0.6ex}%
+  \hrule height 0.4pt\relax\vspace{1.4ex}%
 }
 
 \newcommand{\rsectionbar}[2]{%
@@ -27,12 +27,12 @@ export const resumeMacros = String.raw`
 \newcommand{\rsectioncaret}[2]{%
   \vspace{#1ex}%
   \noindent\hbox to 0pt{\rule{0.6ex}{0.6ex}\hskip0.9ex}%
-  {\bfseries #2}\par\nobreak\vspace{0.8ex}%
+  {\bfseries #2}\par\vspace{0.8ex}%
 }
 
 \newcommand{\rsectionnorule}[2]{%
   \vspace{#1ex}%
-  {\bfseries #2}\par\nobreak\vspace{0.8ex}%
+  {\bfseries #2}\par\vspace{0.8ex}%
 }
 
 \newcommand{\rentrysplit}[6]{%
@@ -41,8 +41,8 @@ export const resumeMacros = String.raw`
     {\bfseries #1}%
     \if\relax\detokenize{#2}\relax\else{\bfseries, #2}\fi%
     \hfill{\small #3}%
-  }\par\nobreak
-  \if\relax\detokenize{#4}\relax\else{\small #4}\par\nobreak\fi
+  }\par
+  \if\relax\detokenize{#4}\relax\else{\small #4}\par\fi
   #5%
   \vspace{#6ex}%
 }
@@ -52,19 +52,32 @@ export const resumeMacros = String.raw`
   {\bfseries #1}%
   \if\relax\detokenize{#2}\relax\else{\bfseries, #2}\fi%
   \if\relax\detokenize{#3}\relax\else{ \textbar\ {\small #3}}\fi%
-  \par\nobreak
-  \if\relax\detokenize{#4}\relax\else{\small #4}\par\nobreak\fi
+  \par
+  \if\relax\detokenize{#4}\relax\else{\small #4}\par\fi
   #5%
   \vspace{#6ex}%
 }
 
-\newcommand{\rtext}[1]{{\small #1}\par\nobreak}
+\newcommand{\rentrystacked}[6]{%
+  \par\noindent
+  \if\relax\detokenize{#2}\relax
+    {\bfseries #1}%
+    \hfill{\itshape #3}\par
+  \else
+    {\bfseries #2}\hfill{\bfseries #4}\par
+    {\itshape #1}\hfill{\itshape #3}\par
+  \fi
+  #5%
+  \vspace{#6ex}%
+}
 
-\newcommand{\rbulletdot}[1]{\noindent\textbullet\enspace{\small #1}\par\nobreak}
-\newcommand{\rbulletdash}[1]{\noindent\rule[0.42ex]{0.62em}{0.35pt}\enspace{\small #1}\par\nobreak}
-\newcommand{\rbulletnone}[1]{\noindent{\small #1}\par\nobreak}
+\newcommand{\rtext}[1]{{\small #1}\par}
 
-\newcommand{\rskills}[2]{\par\noindent\textbf{#1}\par\nobreak\vspace{#2ex}}
+\newcommand{\rbulletdot}[1]{\noindent\textbullet\enspace{\small #1}\par}
+\newcommand{\rbulletdash}[1]{\noindent\rule[0.42ex]{0.62em}{0.35pt}\enspace{\small #1}\par}
+\newcommand{\rbulletnone}[1]{\noindent{\small #1}\par}
+
+\newcommand{\rskillline}[2]{\par\noindent{\bfseries #1}#2\par}
 
 \newcommand{\rrailopen}[3]{%
   \par\noindent
@@ -77,7 +90,8 @@ export const resumeMacros = String.raw`
   \colorbox{resumeaccent!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{0.8ex}#1\vspace{0.8ex}}}%
 }
 
-\newcommand{\rdocsetup}{%
+\newcommand{\rdocsetup}[2]{%
+  \fontsize{#1}{#2}\selectfont
   \setlength{\parindent}{0pt}%
   \setlength{\parskip}{0pt}%
   \raggedright%

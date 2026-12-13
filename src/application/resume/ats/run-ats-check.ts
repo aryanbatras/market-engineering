@@ -32,8 +32,8 @@ const cleanEmail = (text: string): AtsFinding | null => {
     }
   }
   const line = linesMatching(text, email)[0] ?? ""
-  const before = line.slice(0, line.toLowerCase().indexOf(email.toLowerCase()))
-  const glued = /[^\s:|,;/]/.test(before)
+  const before = line.slice(0, line.toLowerCase().indexOf(email.toLowerCase())).replace(/\s+$/, "")
+  const glued = /[A-Za-z0-9]$/.test(before)
   if (glued) {
     return {
       check: "clean-email",
@@ -87,8 +87,22 @@ const ligature = (text: string, document: ResumeDocument): AtsFinding | null => 
   return null
 }
 
-const plainHeadings = (text: string, document: ResumeDocument): AtsFinding | null => {
-  const wanted = document.sections.map((section) => section.title).filter((title) => title.length > 0)
+const layoutHeading = (layout: ResumeLayoutSpec, kind: ResumeSection["kind"]): string => {
+  if (kind === "experience") return layout.experienceTitle
+  if (kind === "education") return layout.educationTitle
+  if (kind === "projects") return layout.projectsTitle
+  if (kind === "skills") return layout.skillsTitle
+  return layout.highlightsTitle
+}
+
+const plainHeadings = (
+  text: string,
+  document: ResumeDocument,
+  layout: ResumeLayoutSpec,
+): AtsFinding | null => {
+  const wanted = document.sections.map((section) =>
+    section.id === "internships" ? "Internships" : layoutHeading(layout, section.kind),
+  )
   const missing = wanted.filter((title) => !text.toLowerCase().includes(title.toLowerCase()))
   if (missing.length === 0) return null
   return {
@@ -139,7 +153,7 @@ export const runAtsCheck = (
     cleanEmail(text),
     datesAttached(text, document.sections),
     ligature(text, document),
-    plainHeadings(text, document),
+    plainHeadings(text, document, layout),
     columnOrder(layout),
     readingOrder(layout, text),
   ].filter((finding): finding is AtsFinding => finding !== null)

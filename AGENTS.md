@@ -12,9 +12,9 @@ Cost ceilings live in `spec/03-business/cost-model.md`. Any dependency that cost
 
 ---
 
-## R2 — Closed source, private repo, Next.js on Vercel
+## R2 — Open source, public repo, Next.js on Vercel
 
-The repository is private. The product ships from a Next.js application deployed on Vercel. We do not fork repositories into this codebase and we do not publish our template source.
+The repository is public under the MIT licence. The product ships from a Next.js application deployed on Vercel. Do not fork repositories into this codebase, and never commit secrets or personal application data. Templates are part of the public source.
 
 ---
 
@@ -228,7 +228,7 @@ We generate PDF documents that hiring software reads. A resume that looks correc
 Three rules, binding on anything that emits a PDF:
 
 1. **No ligature, no icon font, no symbol glyph in the text layer.** Every generated preamble ships a ToUnicode mapping so glyphs extract as their letters. Every layout uses plain text where a glyph would otherwise go. This is not a preference — it is the difference between "efficient" being found by a keyword search and being silently missed.
-2. **The PDF is generated directly, not by an engine.** There is no browser LaTeX engine to install, and there is no server-side one we are allowed to run. The PDF comes out of the same layout descriptor as the `.tex` and the preview. **If someone proposes reintroducing an engine, the file-size and first-download cost lands on the phone traffic in `DESIGN.md §12`, not on a desktop.**
+2. **The browser never typesets.** No browser LaTeX engine ships, and no engine runs in a Vercel function. The PDF is written by the local server on the user's own machine, with an engine the user installed. The browser is a client of that server: it sends the YAML, the layout and the page metrics, and shows the PDF that comes back. A direct PDF writer exists for the hosted fallback and for the gates, and it never replaces the local compile in the product. A change that puts an engine in the hosted or browser path is still a violation. Full decision in `spec/02-architecture/local-tex-server.md` and R25.
 3. **Every document is verified before it is offered.** The generated PDF's text layer is extracted with `unpdf` — the same class of tool a real ATS uses — and diffed against the source. `npm run mock:verify` asserts the name, the email, the dates, every heading and the absence of ligature damage, across all ten layouts.
 
 Full checks in `spec/02-architecture/resume-compilation.md`.
@@ -282,6 +282,17 @@ There is no `/settings` route, and no "Dashboard" button sitting next to it. Two
 Account actions are for signed-in users only. Before sign-in there is one action — start building — and it is not a different action depending on state.
 
 ---
+
+## R25 — The resume studio runs on the user's machine
+
+The resume product is a local server, not a web page.
+
+1. **The browser does not typeset and does not paginate.** A preview that reflows in the browser is a sketch, not the document. The document is the PDF the local TeX engine writes.
+2. **Compile is explicit.** There is one Compile control. It sends the YAML, the layout id and the page metrics to `http://127.0.0.1:4321/api/build`. Nothing re-renders the page while the user types.
+3. **The local server owns the document.** It compiles, it stores resumes in `.resume-data` on the machine, and it lists them at `/dashboard`. The identity profile is stored once and merged into any resume. A variant is a named entry for one resume: a layout id plus the page metrics, kept beside the document and listed on the dashboard.
+6. **The preview is the compiled page, not a render of the YAML.** The editor draws the pages of the PDF the engine returned, in order. Drawing the real bytes is the only preview that cannot disagree with the download, and it is not typesetting.
+4. **The hosted site is not the editor.** The deployed Next.js app may explain the product, show templates and accept a compile request to loopback. It may not pretend that a hosted page is the user's resume.
+5. **A control still has to change the bytes.** Page metrics go into the build request, so the compiled PDF changes. R20 still binds.
 
 ## R24 — A link is never nested inside a link
 

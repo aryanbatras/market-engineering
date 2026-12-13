@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { LuCheck, LuChevronDown } from "react-icons/lu"
 import type { ResumeLayoutSpec } from "@application/resume/resume-layout"
+import { describeLayoutDifference } from "@application/resume/describe-layout"
 import { resumeLayoutSpecs } from "@application/resume/resume-registry"
 import { Button } from "@presentation/core/design/button"
 import { cn } from "@presentation/core/design/cn"
@@ -53,11 +54,11 @@ export const LayoutPicker = ({ layoutId, onSelect, specs = resumeLayoutSpecs }: 
                   </span>
                 )}
               </span>
-              <span className={editorStyles.popNote}>{spec.forWhom}</span>
+              <span className={editorStyles.popNote}>{describeLayoutDifference(spec)}</span>
             </button>
           ))}
           <Link className={editorStyles.popItem} href="/resume/templates">
-            See all ten with previews
+            See all layouts with previews
           </Link>
         </div>
       ) : null}

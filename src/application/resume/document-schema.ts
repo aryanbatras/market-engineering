@@ -21,6 +21,7 @@ export const documentSchema: SchemaGroup[] = [
       { key: "phone", example: "+91 98765 43210" },
       { key: "location", example: "Bengaluru" },
       { key: "availability", example: "Available from June 2027" },
+      { key: "summary", example: "Two lines on what you build." },
     ],
   },
   {
@@ -46,6 +47,7 @@ export const documentSchema: SchemaGroup[] = [
       { key: "name", example: "Ledger for a canteen on IOU" },
       { key: "description", example: "A card scan, a ledger, a number everyone checks." },
       { key: "tech", example: "TypeScript, PostgreSQL", list: true },
+      { key: "highlights", example: "Cut the report to six minutes", list: true },
       { key: "role", example: "Solo build" },
       { key: "timeline", example: "2026" },
       { key: "featured", example: "true" },

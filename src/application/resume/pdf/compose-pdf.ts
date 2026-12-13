@@ -2,6 +2,7 @@ import type { ResumeBulletStyle, ResumeLayout, ResumeLayoutSpec, ResumeSkin } fr
 import type { ResumeMetrics } from "../resume-metrics"
 import { escapePdfString, toWinAnsi } from "./pdf-encode"
 import { textWidth, wrapText, type PdfFontName } from "./pdf-metrics"
+import { plainText } from "./plain-text"
 
 export type PdfRun = {
   text: string
@@ -57,7 +58,7 @@ const runsFor = (
         break
       case "note":
         runs.push({
-          text: block.text,
+          text: plainText(block.text),
           size: base,
           font: spec.headlineStyle === "bold" ? "bold" : "regular",
           indent: 0,
@@ -122,7 +123,7 @@ const runsFor = (
         }
         if (block.summary.length > 0) {
           runs.push({
-            text: block.summary,
+            text: plainText(block.summary),
             size: base,
             font: "regular",
             indent: 0,
@@ -132,7 +133,7 @@ const runsFor = (
         }
         for (const bullet of block.bullets) {
           runs.push({
-            text: `${bulletPrefix(metrics.bulletStyle)}${bullet}`,
+            text: `${bulletPrefix(metrics.bulletStyle)}${plainText(bullet)}`,
             size: base,
             font: "regular",
             indent: metrics.bulletStyle === "none" ? 0 : 10,

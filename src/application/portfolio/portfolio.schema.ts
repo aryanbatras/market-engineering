@@ -55,6 +55,7 @@ const projectSchema = z.object({
   url: z.union([z.url(), z.literal("")]).optional(),
   repo: z.union([z.url(), z.literal("")]).optional(),
   tech: z.array(z.string().max(60)).max(24).default([]),
+  highlights: z.array(z.string().max(300)).max(12).default([]),
   image: z.union([z.url(), z.literal("")]).optional(),
   role: z.string().max(160).optional(),
   timeline: z.string().max(120).optional(),
@@ -85,6 +86,7 @@ export const portfolioSchema = z.object({
     email: z.union([z.email(), z.literal("")]).optional(),
     phone: z.string().max(40).optional(),
     availability: z.string().max(160).optional(),
+    summary: z.string().max(1200).optional(),
   }),
   links: z.array(linkSchema).max(12)
     .default([]),
@@ -98,9 +100,21 @@ export const portfolioSchema = z.object({
         group: z.string().max(60).optional(),
       }),
     )
-    .max(60)
+    .max(120)
     .default([]),
-  highlights: z.array(z.string().max(240)).max(12).default([]),
+  highlights: z
+    .array(
+      z.union([
+        z.string().max(240),
+        z.object({
+          title: z.string().min(1).max(240),
+          dates: z.string().max(60).optional(),
+          bullets: z.array(z.string().max(300)).max(12).default([]),
+        }),
+      ]),
+    )
+    .max(12)
+    .default([]),
   github: z
     .object({
       username: z.string().max(80).optional(),

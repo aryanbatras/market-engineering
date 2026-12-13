@@ -97,6 +97,7 @@ export const buildResumeLayout = (
   }
 
   if (spec.summaryBlock && document.summary.trim().length > 0) {
+    if (spec.summaryTitle.length > 0) blocks.push(heading(spec, spec.summaryTitle))
     blocks.push({ kind: "note", text: document.summary })
   }
 

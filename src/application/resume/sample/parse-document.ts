@@ -1,7 +1,7 @@
 import { parsePortfolioText } from "@application/portfolio/parse-portfolio"
 import type { ParseResult } from "@application/portfolio/parse-portfolio"
-import { sampleDocumentYaml } from "./document-yaml"
+import { aryanBatraYaml } from "./aryan-batra"
 
 export const resumeParseResult = (text: string): ParseResult => parsePortfolioText(text)
 
-export const initialResumeYaml = sampleDocumentYaml
+export const initialResumeYaml = aryanBatraYaml

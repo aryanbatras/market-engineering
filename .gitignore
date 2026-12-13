@@ -15,3 +15,5 @@ Screenshot *.png
 timeline.png
 .resume-out
 .resume-out
+
+.resume-data/

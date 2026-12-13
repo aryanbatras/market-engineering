@@ -1,68 +1,75 @@
-# Market Engineering
+# Resume Compiler
 
-Turn the work an engineer already has into a portfolio that makes recruiters take them seriously.
+One YAML file in. A typeset PDF out. Local, deterministic, no AI in the render path.
 
-India-first, tier-2 and tier-3 engineering colleges. Closed source, hobby-tier infrastructure, ₹83/month.
+![The compiler](docs/editor-full.png)
 
----
+## Why
 
-## Start here
+A resume builder traps your resume in a form. This treats it as a file you own. You can version it, diff it, generate it with a model, and compile it on your own machine.
 
-| Document | What it is |
-|---|---|
-| **[AGENTS.md](./AGENTS.md)** | The binding rules. Read before writing any code. |
-| **[DESIGN.md](./DESIGN.md)** | The design system for our own surfaces. Three hues, two radii, six type steps. |
-| **[PRODUCT.md](./PRODUCT.md)** | Durable product context. Read before designing anything. |
-| **[spec/](./spec)** | Requirements, architecture, research, business model. |
+The compiler also reads the finished PDF back and reports what an applicant tracking system will see. A file that looks right but parses as noise has failed at the only job it has.
 
----
+## What it does
 
-## The problem
+- Validates one YAML document against a typed schema.
+- Typesets it to LaTeX and PDF from the same layout descriptor.
+- Keeps layout and page metrics as numbers: type size, leading, margins, section gap, bullet style.
+- Extracts the PDF text again and runs an ATS check on the artefact.
+- Serves a local editor at `127.0.0.1:4321`. Nothing is uploaded.
+- Stores resumes and named variants in `.resume-data/` on the machine.
 
-Not a capability gap. A **translation gap**.
+## Run it
 
-Engineering students at tier-2 and tier-3 colleges have projects, internships, and degrees, and no way to turn scattered unstructured content into something a recruiter takes seriously. The advice "just make a portfolio" fails them twice: it assumes they know what a good one looks like, and that they can build one.
+Requires Node 22 or newer. A TeX engine is optional; `tectonic` is the smallest one.
 
-## The product
+```sh
+npm install
+npm run resume:serve
+```
 
-A portfolio generator. Paste YAML, connect GitHub, or fill a form. Pick from five templates. Get a live URL at `/p/[handle>` with JSON-LD, an OG image, and a PDF export.
+Open <http://127.0.0.1:4321>. Edit the YAML on the left, press Compile, and read the PDF on the right.
 
-The portfolio generator is the wedge. Resume tailoring, LinkedIn framing, content, and video follow on the same subscription.
+The Next.js site is the hosted client, not the editor:
 
-**Free · ₹83/month · Sponsor** — three tiers.
+```sh
+npm run dev
+```
 
----
+Open <http://127.0.0.1:3000>. `/resume` sends compile requests to the local server; if the server is not running, it says so.
 
-## The idea
+Compile one file without the server:
 
-> On this page, a portfolio being written becomes a live website.
+```sh
+npm run resume:build -- samples/aryan-batra.yaml --layout simple --out ./out
+```
 
-Every competing tool shows a finished page and asks you to imagine your content in it. Our hero is a **working** editor — YAML typing in on the left while the rendered portfolio rebuilds on the right. Not a video. Not a mockup. The product, running, at true size, on our own domain.
+## Checks
 
----
+```sh
+npm run verify
+npm run build
+npm run mock:verify
+```
 
-## Architecture in one paragraph
+`mock:verify` asserts the schema, every layout, and the generated PDF text layer.
 
-Next.js App Router on Vercel. `app/` is a thin routing and HTTP contract layer; `application/` holds use cases, hooks, and ports; `presentation/` holds design, components, and the portfolio templates; `infrastructure/` holds Supabase, Razorpay, and Octokit adapters. **Supabase Postgres + Supabase Auth** for data and identity, **Drizzle** for the ORM, **Razorpay** for billing. Row Level Security means the database enforces access even if we ship a bug. Templates are versioned React modules behind a precompiled registry, each a pure function of `(data, config)`, each isolated so the 3D template's weight never taxes the others.
+## Layout
 
----
+```text
+src/app/                     routes
+src/application/resume/      schema, layouts, LaTeX, ATS check
+src/presentation/resume/     editor, gallery, document sheet
+src/infrastructure/          adapters
+scripts/resume-server.mts    local compiler server
+samples/                     a real resume as YAML
+docs/                        screenshots and design notes
+```
 
-## Current status
+## Status
 
-Design and specification. Nothing built yet.
-
-Per R16, the build order is: rules, design, research, spec, scaffold, **template runtime spike**, then YAML-to-publish, templates, recruiter surfaces, monetisation, and the v1.5 block editor.
-
----
-
-## Current constraints
-
-- **Egress is the binding limit.** Supabase Free gives 5 GB/month — roughly 125,000 uncached portfolio renders. `/p/[handle]` reads from CDN cache and never queries the database on a hit. This is why.
-- **Free projects pause after 7 days of inactivity.** A risk for a seasonal student audience. Mitigated structurally by the cache, fixed properly by upgrading on first revenue.
-- **No AI API.** Zero inference spend, and user data never leaves their device.
-- **Templates never ship as source.** That is the moat.
-- **PDF resume import is gated** on proving ATS-grade extraction from real Indian resume formats without an LLM. If it cannot clear that bar, it does not ship.
+The compiler, editor, ATS check, PDF output, and layout gallery run. Accounts, publishing, and billing are not part of this repository. The local compiler is the product.
 
 ## Licence
 
-Private and closed source. © Market Engineering.
+MIT. See [LICENSE](LICENSE).

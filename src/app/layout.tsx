@@ -39,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html className={`${instrument.variable} ${geistMono.variable}`} lang="en">
+    <html className={instrument.variable + " " + geistMono.variable} lang="en">
       <body>{children}</body>
     </html>
   )

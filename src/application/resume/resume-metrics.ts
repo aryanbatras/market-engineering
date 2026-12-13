@@ -18,6 +18,44 @@ export const defaultResumeMetrics: ResumeMetrics = {
   bulletStyle: "dash",
 }
 
+export const replicaResumeMetrics: ResumeMetrics = {
+  bodySize: 8.3,
+  nameSize: 19,
+  sectionGap: 1.3,
+  entryGap: 0.3,
+  pageMargin: 1,
+  headingRule: true,
+  bulletStyle: "dot",
+}
+
+export type ResumeMetricPreset = {
+  id: string
+  name: string
+  note: string
+  metrics: ResumeMetrics
+}
+
+export const resumeMetricPresets: ResumeMetricPreset[] = [
+  {
+    id: "compact",
+    name: "Compact",
+    note: "Fits more on one page",
+    metrics: { ...replicaResumeMetrics, bodySize: 7.8, sectionGap: 1, entryGap: 0.2 },
+  },
+  {
+    id: "standard",
+    name: "Standard",
+    note: "The default page",
+    metrics: defaultResumeMetrics,
+  },
+  {
+    id: "airy",
+    name: "Airy",
+    note: "More room between sections",
+    metrics: { ...defaultResumeMetrics, bodySize: 11, sectionGap: 4, entryGap: 1.6, pageMargin: 2.4 },
+  },
+]
+
 export type ResumeMetricField = keyof ResumeMetrics
 
 export type ResumeMetricRange = {

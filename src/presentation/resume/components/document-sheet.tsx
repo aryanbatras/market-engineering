@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import type { ResumeBlock, ResumeLayout, ResumeLayoutSpec, ResumeSkin } from "@application/resume/resume-layout"
 import { cn } from "@presentation/core/design/cn"
 import { sheetStyles } from "./document-sheet.styles"
+import { Emphasis } from "./emphasis"
 
 type DocumentSheetProps = {
   layout: ResumeLayout
@@ -80,7 +81,7 @@ const Block = ({ block, spec, skin, metrics }: BlockProps) => {
           )}
           style={{ fontSize: `${metrics.bodyPx}px` }}
         >
-          {block.text}
+          <Emphasis text={block.text} />
         </p>
       )
     case "contact":
@@ -122,7 +123,37 @@ const Block = ({ block, spec, skin, metrics }: BlockProps) => {
     case "entry":
       return (
         <div className={sheetStyles.entry} style={{ marginTop: `${metrics.entryGap}px` }}>
-          {block.style === "inline" ? (
+          {block.style === "stacked" ? (
+            <>
+              {block.organisation.length > 0 ? (
+                <p className={sheetStyles.entryLine}>
+                  <span className={sheetStyles.entryOrg} style={{ fontSize: `${metrics.bodyPx}px` }}>
+                    {block.organisation}
+                  </span>
+                  {block.meta.length > 0 ? (
+                    <span className={sheetStyles.entryPlace} style={{ fontSize: `${metrics.smallest}px` }}>
+                      {block.meta}
+                    </span>
+                  ) : null}
+                </p>
+              ) : null}
+              <p className={sheetStyles.entryLine}>
+                <span
+                  className={
+                    block.organisation.length > 0 ? sheetStyles.entryRole : sheetStyles.entryTitle
+                  }
+                  style={{ fontSize: `${metrics.bodyPx}px` }}
+                >
+                  {block.title}
+                </span>
+                {block.dates.length > 0 ? (
+                  <span className={sheetStyles.entryDatesItalic} style={{ fontSize: `${metrics.smallest}px` }}>
+                    {block.dates}
+                  </span>
+                ) : null}
+              </p>
+            </>
+          ) : block.style === "inline" ? (
             <p className={sheetStyles.entryInline} style={{ fontSize: `${metrics.bodyPx}px` }}>
               <span className={sheetStyles.entryTitle}>{entryTitle(block)}</span>
               {block.dates.length > 0 ? (
@@ -142,14 +173,14 @@ const Block = ({ block, spec, skin, metrics }: BlockProps) => {
               </span>
             </p>
           )}
-          {block.meta.length > 0 ? (
+          {block.style !== "stacked" && block.meta.length > 0 ? (
             <p className={sheetStyles.entryMeta} style={{ fontSize: `${metrics.smallest}px` }}>
               {block.meta}
             </p>
           ) : null}
           {block.summary.length > 0 ? (
             <p className={sheetStyles.entrySummary} style={{ fontSize: `${metrics.bodyPx}px` }}>
-              {block.summary}
+              <Emphasis text={block.summary} />
             </p>
           ) : null}
           {block.bullets.length > 0 ? (
@@ -166,7 +197,7 @@ const Block = ({ block, spec, skin, metrics }: BlockProps) => {
                       {bulletMarks[skin.metrics.bulletStyle]}
                     </span>
                   ) : null}
-                  {bullet}
+                  <Emphasis text={bullet} />
                 </li>
               ))}
             </ul>

@@ -8,6 +8,7 @@ import type {
   ResumeNameStyle,
 } from "../resume-layout"
 import type { ResumeMetrics } from "../resume-metrics"
+import { escapeEmphasis } from "./escape-emphasis"
 import { escapeTex } from "./escape-tex"
 
 const command = (name: string, args: string[]): string =>
@@ -22,6 +23,7 @@ const bulletMacros: Record<ResumeBulletStyle, string> = {
 const entryMacros: Record<ResumeEntryStyle, string> = {
   split: "rentrysplit",
   inline: "rentryinline",
+  stacked: "rentrystacked",
 }
 
 const nameMacros: Record<ResumeNameStyle, string> = {
@@ -44,7 +46,7 @@ const emit = (block: ResumeBlock, spec: ResumeLayoutSpec, metrics: ResumeMetrics
       return command("rcontact", [block.items.map(escapeTex).join(separator)])
     }
     case "note":
-      return command(spec.headlineStyle === "bold" ? "rnotebold" : "rnote", [escapeTex(block.text)])
+      return command(spec.headlineStyle === "bold" ? "rnotebold" : "rnote", [escapeEmphasis(block.text)])
     case "heading":
       return command(headingMacro(block.style, metrics.headingRule), [
         String(metrics.sectionGap),
@@ -52,9 +54,9 @@ const emit = (block: ResumeBlock, spec: ResumeLayoutSpec, metrics: ResumeMetrics
       ])
     case "entry": {
       const trailing: string[] = []
-      if (block.summary.length > 0) trailing.push(command("rtext", [escapeTex(block.summary)]))
+      if (block.summary.length > 0) trailing.push(command("rtext", [escapeEmphasis(block.summary)]))
       for (const bullet of block.bullets) {
-        trailing.push(command(bulletMacros[metrics.bulletStyle], [escapeTex(bullet)]))
+        trailing.push(command(bulletMacros[metrics.bulletStyle], [escapeEmphasis(bullet)]))
       }
       return command(entryMacros[block.style], [
         escapeTex(block.title),
@@ -66,16 +68,14 @@ const emit = (block: ResumeBlock, spec: ResumeLayoutSpec, metrics: ResumeMetrics
       ])
     }
     case "skills":
-      return command("rskills", [
-        block.groups
-          .map((group) =>
-            group.label.length === 0
-              ? escapeTex(group.items.join(", "))
-              : `${escapeTex(group.label)}: ${escapeTex(group.items.join(", "))}`,
-          )
-          .join("\\\\ "),
-        String(metrics.entryGap),
-      ])
+      return block.groups
+        .map((group) =>
+          command("rskillline", [
+            group.label.length === 0 ? "" : `${escapeTex(group.label)}: `,
+            escapeTex(group.items.join(", ")),
+          ]),
+        )
+        .join("\n")
   }
 }
 

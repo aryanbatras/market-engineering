@@ -1,5 +1,6 @@
 import js from "@eslint/js"
 import next from "eslint-config-next"
+import tseslint from "typescript-eslint"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -321,7 +322,7 @@ const nestingRule = () => ({
 })
 
 const config = [
-  { ignores: [".next/**", "node_modules/**", ".taste-skill/**", "next-env.d.ts"] },
+  { ignores: [".next/**", "node_modules/**", ".taste-skill/**", "next-env.d.ts", "public/**", ".resume-data/**"] },
   js.configs.recommended,
   ...next,
   ...layers,
@@ -348,6 +349,15 @@ const config = [
   {
     files: ["scripts/**/*.{ts,tsx}", "*.ts", "*.mjs", "next.config.ts"],
     rules: { "market/market-rules": "off", "no-console": "off" },
+  },
+  {
+    files: ["scripts/**/*.mts"],
+    languageOptions: { parser: tseslint.parser },
+    rules: {
+      "market/market-rules": "off",
+      "no-console": "off",
+      "no-undef": "off",
+    },
   },
 ]
 

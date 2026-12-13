@@ -14,24 +14,25 @@ export const metadata: Metadata = {
   },
 }
 
-const sample = `name: Aryan Batra
-headline: Full-stack engineer
-contact:
-  - aryan@aryanbatras.com
-  - Jammu, India
-  - github: https://github.com/aryanbatras
-summary: Builds software that removes a repeated job.
-sections:
-  - id: experience
-    title: Experience
-    kind: experience
-    entries:
-      - title: Software engineer
-        organisation: Example
-        dates: 2026 – Present
-        meta: Remote
-        bullets:
-          - Cut reconciliation time from 95 minutes to 6.`
+const sample = `portfolioVersion: 1
+identity:
+  name: Aryan Batra
+  headline: Full-stack engineer
+  email: aryan@aryanbatras.com
+  location: Jammu, India
+  summary: Builds software that removes a repeated job.
+links:
+  - platform: github
+    label: github.com/aryanbatras
+    url: https://github.com/aryanbatras
+experience:
+  - organisation: Example
+    role: Software engineer
+    location: Remote
+    start: 2026-01
+    current: true
+    highlights:
+      - Cut reconciliation time from 95 minutes to 6.`
 
 const steps = [
   {
@@ -91,6 +92,15 @@ const ResumePage = () => (
           Resume Automation System
         </Link>
         <div className={s.headerMeta}>
+          <Link className={s.headerLink} href="/resume">
+            Compiler
+          </Link>
+          <Link className={s.headerLink} href="/resume/templates">
+            Layouts
+          </Link>
+          <Link className={s.headerLink} href="/pricing">
+            Pricing
+          </Link>
           <a className={s.headerLink} href="https://aryanbatras.com" target="_blank" rel="noopener noreferrer">
             aryanbatras.com <span aria-hidden="true">↗</span>
           </a>
@@ -113,18 +123,16 @@ const ResumePage = () => (
         <p className={s.lead}>
           You write one YAML document. The system validates it, typesets it to
           LaTeX and PDF, and reports what an applicant tracking system will
-          actually read. There is no form, no template gallery, and no model in
-          the render path.
+          actually read. Fourteen layouts, continuous page controls, and no
+          model in the render path.
         </p>
         <div className={s.actions}>
-          <a
-            className={s.primary}
-            href="https://aryanbatras.com/tools/resume-automation"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            The system on aryanbatras.com <span aria-hidden="true">↗</span>
-          </a>
+          <Link className={s.primary} href="/resume">
+            Open the compiler
+          </Link>
+          <Link className={s.secondary} href="/start">
+            Start building
+          </Link>
           <a
             className={s.secondary}
             href="https://github.com/aryanbatras/market-engineering"
@@ -215,14 +223,14 @@ const ResumePage = () => (
         </h2>
         <div className={s.sectionBody}>
           <p>
-            The schema, layout builder, LaTeX output, PDF compiler, and ATS text
-            check run. The hosted product around them does not. There are no
-            accounts, no publishing, and no plans.
+            The schema, the layout builder, the LaTeX output, the PDF compiler,
+            the editor, the layout gallery and the ATS check all run. Fourteen
+            layouts ship. A resume compiles on this site, or on your own machine
+            with <code>npm run resume:serve</code>.
           </p>
           <p>
-            Next is making the compiler reliable across real resumes, then
-            exposing a small editor and one published page. Until then this is a
-            record of the engineering, not a sign-up form.
+            Accounts, publishing and payments are built on the existing product
+            pages. The compiler stays usable without an account.
           </p>
         </div>
       </section>

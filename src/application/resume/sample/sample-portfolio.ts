@@ -11,6 +11,8 @@ export const sampleDocument = (): Portfolio =>
       phone: "+91 98765 43210",
       location: "Bengaluru",
       availability: "Available from June 2027",
+      summary:
+        "Backend engineer specializing in **data pipelines**, **clean service boundaries**, and the boring systems that keep a product fast.",
     },
     links: [{ platform: "github", label: "github.com/nainakumari", url: "https://github.com/nainakumari" }],
     education: [

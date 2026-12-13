@@ -8,6 +8,7 @@ const base: ResumeLayoutBase = {
   dialect: "pdftex",
   rail: [],
   summaryBlock: false,
+  summaryTitle: "",
   experienceTitle: "Experience",
   educationTitle: "Education",
   projectsTitle: "Projects",
@@ -170,19 +171,225 @@ export const simpleResume: ResumeLayoutSpec = {
   ...base,
   id: "simple",
   name: "Simple Resume",
-  forWhom: "When you want the opposite of a design decision.",
+  forWhom: "The sb2nov one-pager: education and skills first, then the work.",
   summary:
-    "No rules, no colour, no band. Section names in bold, everything else plain text, maximum room for the work.",
+    "The sb2nov shape. A centred name, a ruled heading above every section, the employer and place on one line, the role and dates italic below it. No colour, no band, maximum room for the work.",
+  order: ["education", "skills", "experience", "projects", "highlights"],
+  summaryBlock: true,
+  summaryTitle: "Summary",
+  headlineFirst: true,
+  nameStyle: "centred",
+  headerAlign: "centred",
+  headlineStyle: "bold",
+  contactSeparator: "bar",
+  headingCaps: true,
+  headingStyle: "rule",
+  entryStyle: "stacked",
+  bulletStyle: "dot",
+  skillsTitle: "Technical Skills",
+  highlightsTitle: "Competitions & Hackathons",
+}
+
+export const rendercv: ResumeLayoutSpec = {
+  ...base,
+  id: "rendercv",
+  name: "RenderCV",
+  forWhom: "The clean one-column style a YAML tool made popular.",
+  summary:
+    "RenderCV's classic theme. Centred contact, ruled headings, employer and dates on one line. A modern default for anyone who writes their resume as data.",
   order: standardOrder,
-  headlineFirst: false,
-  nameStyle: "left",
-  headerAlign: "left",
+  headerAlign: "centred",
+  headlineStyle: "bold",
+  contactSeparator: "bar",
+  headingCaps: true,
+  headingStyle: "rule",
+  entryStyle: "split",
+  bulletStyle: "dot",
+}
+
+export const carmine: ResumeLayoutSpec = {
+  ...base,
+  id: "carmine",
+  name: "Carmine",
+  forWhom: "A filled heading bar without the colour of Awesome CV.",
+  summary:
+    "Carmine CV's black band headings on a white page. Reads as designed, prints without a colour printer, and keeps one column.",
+  order: standardOrder,
+  headlineStyle: "bold",
+  contactSeparator: "bar",
+  headingCaps: true,
+  headingStyle: "bar",
+  entryStyle: "split",
+  bulletStyle: "dash",
+}
+
+export const europass: ResumeLayoutSpec = {
+  ...base,
+  id: "europass",
+  name: "Europass",
+  forWhom: "Applying in Europe, where the standard format is read first.",
+  summary:
+    "The European Union's standard CV shape. Plain headings, one line per role with dates, and a header rule. Familiar to any European recruiter.",
+  order: ["education", "experience", "projects", "skills", "highlights"],
+  headlineStyle: "italic",
+  headingCaps: true,
+  headingStyle: "plain",
+  headerRule: true,
+  entryStyle: "inline",
+  bulletStyle: "dot",
+}
+
+export const twentySeconds: ResumeLayoutSpec = {
+  ...base,
+  id: "twenty-seconds",
+  name: "Twenty Seconds",
+  forWhom: "A short resume read in twenty seconds, with no bullet marks.",
+  summary:
+    "Twenty Seconds CV's sparse look: square heading marks, one line per role, and no bullet marks at all. It reads fast because there is nothing to skip.",
+  order: standardOrder,
+  headerAlign: "centred",
+  headlineStyle: "bold",
+  contactSeparator: "dot",
+  headingCaps: false,
+  headingStyle: "caret",
+  entryStyle: "inline",
+  bulletStyle: "none",
+}
+
+export const harvard: ResumeLayoutSpec = {
+  ...base,
+  id: "harvard",
+  name: "Harvard",
+  forWhom: "The official Harvard guide format. Education first, nothing decorative.",
+  summary:
+    "Harvard's resume guide as a layout: education first, a ruled heading above each section, no bullet marks, and no colour. The most conservative page in the set.",
+  order: ["education", "experience", "projects", "skills", "highlights"],
+  headerAlign: "centred",
+  headlineStyle: "bold",
+  contactSeparator: "bar",
+  headingCaps: true,
+  headingStyle: "rule",
+  headerRule: true,
+  entryStyle: "split",
+  bulletStyle: "none",
+}
+
+export const billRyan: ResumeLayoutSpec = {
+  ...base,
+  id: "bill-ryan",
+  name: "Bill Ryan",
+  forWhom: "The clean sb2nov sibling that Indian placement cells pass around.",
+  summary:
+    "The billryan/resume shape. Ruled headings, employer and dates on one line, dot bullets, and a header that stays out of the way.",
+  order: standardOrder,
+  headingCaps: true,
+  headingStyle: "rule",
+  entryStyle: "split",
+  bulletStyle: "dot",
+}
+
+export const plasmati: ResumeLayoutSpec = {
+  ...base,
+  id: "plasmati",
+  name: "Plasmati",
+  forWhom: "A quiet European CV for research and long project lists.",
+  summary:
+    "Plasmati CV's restrained page: plain headings, a rule under the header, and one line per role. No colour anywhere.",
+  order: standardOrder,
+  headlineStyle: "italic",
+  headingStyle: "plain",
+  headerRule: true,
+  entryStyle: "inline",
+  bulletStyle: "dash",
+}
+
+export const mrzool: ResumeLayoutSpec = {
+  ...base,
+  id: "mrzool",
+  name: "mrzool",
+  forWhom: "A typeset one-pager with dates inline and dot bullets.",
+  summary:
+    "The cv-boilerplate look: centred header, ruled headings in sentence case, role and dates on one line, dot bullets. Reads like a printed page.",
+  order: standardOrder,
+  headerAlign: "centred",
   headlineStyle: "italic",
   contactSeparator: "dot",
   headingCaps: false,
+  headingStyle: "rule",
+  entryStyle: "inline",
+  bulletStyle: "dot",
+}
+
+export const yale: ResumeLayoutSpec = {
+  ...base,
+  id: "yale",
+  name: "Yale",
+  forWhom: "The Yale guide shape: education first, ruled headings, plain bullets.",
+  summary:
+    "Yale's resume guide as a page: centred name, education first, a rule above every heading, and dot bullets. Conservative enough for any campus recruiter.",
+  order: ["education", "experience", "projects", "skills", "highlights"],
+  headerAlign: "centred",
+  headlineStyle: "bold",
+  contactSeparator: "bar",
+  headingCaps: true,
+  headingStyle: "rule",
+  headerRule: true,
+  entryStyle: "split",
+  bulletStyle: "dot",
+}
+
+export const mit: ResumeLayoutSpec = {
+  ...base,
+  id: "mit",
+  name: "MIT",
+  forWhom: "The MIT guide shape: no colour, no marks, headings in plain text.",
+  summary:
+    "MIT's career guide as a layout. Plain heading words, one line per role and date, no bullet marks, and nothing decorative anywhere.",
+  order: ["education", "experience", "projects", "skills", "highlights"],
+  nameStyle: "centred",
+  headerAlign: "centred",
+  headlineStyle: "bold",
+  contactSeparator: "bar",
+  headingCaps: true,
   headingStyle: "plain",
   entryStyle: "split",
-  bulletStyle: "dash",
+  bulletStyle: "none",
+}
+
+export const treyHunner: ResumeLayoutSpec = {
+  ...base,
+  id: "trey-hunner",
+  name: "Trey Hunner",
+  forWhom: "A typeset two-column page where the rail holds contact and skills.",
+  summary:
+    "Trey Hunner's LaTeX resume: a narrow untinted rail for contact, skills and education, and a wide column for the work. Dense, and out of order for a parser.",
+  columns: 2,
+  atsClean: false,
+  rail: ["skills", "education"],
+  order: standardOrder,
+  nameStyle: "left",
+  headingCaps: true,
+  headingStyle: "rule",
+  entryStyle: "inline",
+  bulletStyle: "dot",
+  railWidth: 0.3,
+}
+
+export const kieranHealy: ResumeLayoutSpec = {
+  ...base,
+  id: "kieran-healy",
+  name: "Kieran Healy",
+  forWhom: "The pandoc resume: a quiet header, ruled headings, long bullet runs.",
+  summary:
+    "The kjhealy pandoc resume as a page. A rule under the header, ruled headings, two-part entries and long dot bullets. Made for research and long lists.",
+  order: ["education", "experience", "projects", "skills", "highlights"],
+  headlineStyle: "italic",
+  contactSeparator: "dot",
+  headingCaps: true,
+  headingStyle: "rule",
+  headerRule: true,
+  entryStyle: "stacked",
+  bulletStyle: "dot",
 }
 
 export const iitBombay: ResumeLayoutSpec = {

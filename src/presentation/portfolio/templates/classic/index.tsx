@@ -90,12 +90,15 @@ const Classic = ({ data, showAttribution }: TemplateProps) => (
       <section className={classicStyles.section}>
         <h2 className={classicStyles.sectionTitle}>Also</h2>
         <ul className={classicStyles.highlightList}>
-          {data.highlights.map((line) => (
-            <li className={classicStyles.highlightItem} key={line}>
-              <span aria-hidden className={classicStyles.highlightMark} />
-              <span>{line}</span>
-            </li>
-          ))}
+          {data.highlights.map((line) => {
+            const text = typeof line === "string" ? line : line.title
+            return (
+              <li className={classicStyles.highlightItem} key={text}>
+                <span aria-hidden className={classicStyles.highlightMark} />
+                <span>{text}</span>
+              </li>
+            )
+          })}
         </ul>
       </section>
     ) : null}
