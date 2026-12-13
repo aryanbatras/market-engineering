@@ -2,6 +2,8 @@
 
 One YAML file in. A typeset PDF out. Local, deterministic, no AI in the render path.
 
+<https://resumecompiler.aryanbatras.com>
+
 ![The compiler](docs/editor-full.png)
 
 ## Why
